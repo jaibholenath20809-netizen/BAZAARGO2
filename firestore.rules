@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    match /{col}/{id} {
+      allow read: if col in ['products','banners','notes'];
+      allow write: if admin() && col in ['products','banners','notes','staff','help','orders','users'];
+      allow read: if admin();
+    }
+    match /admins/{uid} { allow read: if signed() && request.auth.uid == uid; allow write: if false; }
+    match /users/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.wallet == 0 && request.resource.data.banned == false && request.resource.data.email == request.auth.token.email;
+      allow update: if signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['wallet','banned','email']);
+    }
+    match /orders/{id} {
+      allow read: if signed() && resource.data.by == request.auth.token.email;
+      // Naya order sirf server (Netlify function) banata hai
+      allow update: if signed() && resource.data.by == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','stars'])
+        && (request.resource.data.status == resource.data.status
+          || (resource.data.status == 'Order placed' && request.resource.data.status == 'Cancelled')
+          || (resource.data.status == 'Delivered' && request.resource.data.status == 'Return requested')
+          || (resource.data.status == 'Return requested' && request.resource.data.status == 'Delivered'));
+    }
+    match /help/{id} { allow create: if signed(); }
+  }
+}

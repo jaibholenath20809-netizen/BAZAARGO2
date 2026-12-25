@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "404052516148",
+    "firebase_url": "https://bazargo-43c73-default-rtdb.firebaseio.com",
+    "project_id": "bazargo-43c73",
+    "storage_bucket": "bazargo-43c73.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:404052516148:android:cdec12bb54289c9a5b5961",
+        "android_client_info": {
+          "package_name": "com.bazaargo.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "404052516148-qj11lqpja7rdjvakhhb9ujvjn5g18eid.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUrEeSaYCjHRzho3w5Jzk5wmwOEEoyl4c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "404052516148-qj11lqpja7rdjvakhhb9ujvjn5g18eid.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

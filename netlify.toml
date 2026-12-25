@@ -1,0 +1,7 @@
+[build]
+ publish="public"
+ functions="netlify/functions"
+[[redirects]]
+ from="/admin/login"
+ to="/admin/index.html"
+ status=200

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi-Latn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b63e5">
+<title>BazaarGo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="splash" role="status" aria-label="BazaarGo load ho raha hai"><div class="mark"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="swoosh" cx="80" cy="80" r="72"/><path class="spark" d="M132 26l10-12M142 40l14-6M118 18l3-14"/></svg><img src="img/icon-192.png" alt=""></div><div class="brand"><span style="--n:0">B</span><span style="--n:1">a</span><span style="--n:2">z</span><span style="--n:3">a</span><span style="--n:4">a</span><span style="--n:5">r</span><span style="--n:6" class="go">G</span><span style="--n:7" class="go">o</span></div><p>Online shopping, seedha aapke ghar</p><div class="progress"></div></div>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("bg:theme"))||"light"}catch(e){}</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/push.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pay.js"></script>
+<script src="js/native.js"></script>
+</body>
+</html>

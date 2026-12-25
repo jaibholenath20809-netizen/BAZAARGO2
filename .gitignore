@@ -1,0 +1,4 @@
+node_modules/
+*.p12
+*.zip
+SECRET-README.txt
